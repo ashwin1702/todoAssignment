@@ -1,0 +1,94 @@
+<div class="page-bg listContainer">
+    <mat-toolbar class="glass">
+        <span>Tasks</span>
+        <span class="spacer"></span>
+
+        <button mat-icon-button (click)="addTask()" matTooltip="New Task">
+            <mat-icon>add_circle</mat-icon>
+        </button>
+
+        <button mat-icon-button [disabled]="selection.selected.length!==1" (click)="editTask()" matTooltip="Edit">
+            <mat-icon>edit</mat-icon>
+        </button>
+
+        <button mat-icon-button [disabled]="selection.selected.length===0" (click)="deleteTask()" matTooltip="Delete">
+            <mat-icon>delete</mat-icon>
+        </button>
+    </mat-toolbar>
+    <div class=" p-4">
+        <mat-form-field appearance="outline" class="search">
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput placeholder="Search tasks" (keyup)="applyFilter($event)">
+        </mat-form-field>
+
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+            <!-- CHECKBOX -->
+            <ng-container matColumnDef="select">
+                <th class="header" mat-header-cell *matHeaderCellDef>
+                    <mat-checkbox (change)="toggleAll()" [checked]="isAllSelected()"></mat-checkbox>
+                </th>
+                <td class="header" mat-cell *matCellDef="let row">
+                    <mat-checkbox (click)="$event.stopPropagation()" (change)="selection.toggle(row)"
+                        [checked]="selection.isSelected(row)">
+                    </mat-checkbox>
+                </td>
+            </ng-container>
+
+            <!-- DATA COLUMNS -->
+            <ng-container matColumnDef="assignedTo">
+                <th class="header" mat-header-cell *matHeaderCellDef>Assigned To</th>
+                <td class="header" mat-cell *matCellDef="let r">{{r.assignedTo}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+                <th class="header" mat-header-cell *matHeaderCellDef>Status</th>
+                <td class="header" mat-cell *matCellDef="let r">{{r.status}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="dueDate">
+                <th class="header" mat-header-cell *matHeaderCellDef>Due Date</th>
+                <td class="header" mat-cell *matCellDef="let r">{{r.dueDate | date}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="priority">
+                <th class="header" mat-header-cell *matHeaderCellDef>Priority</th>
+                <td class="header" mat-cell *matCellDef="let r">{{r.priority}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="comments">
+                <th class="header" mat-header-cell *matHeaderCellDef>Comments</th>
+                <td class="header" mat-cell *matCellDef="let r">{{r.comments}}</td>
+            </ng-container>
+
+            <!-- ACTION MENU -->
+            <ng-container matColumnDef="actions">
+                <th class="header" mat-header-cell *matHeaderCellDef></th>
+                <td class="header" mat-cell *matCellDef="let r">
+                    <button mat-icon-button [matMenuTriggerFor]="menu">
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+
+                    <mat-menu #menu="matMenu">
+                        <button mat-menu-item (click)="editTask(r)">
+                            <mat-icon>edit</mat-icon>
+                            Edit
+                        </button>
+                        <button mat-menu-item (click)="deleteTask(r)">
+                            <mat-icon>delete</mat-icon>
+                            Delete
+                        </button>
+                    </mat-menu>
+
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns" [class.selected]="selection.isSelected(row)">
+            </tr>
+
+        </table>
+
+        <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20, 50]" showFirstLastButtons></mat-paginator>
+    </div>
+</div>

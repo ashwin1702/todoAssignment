@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>{{label}}</h2>
+
+<form [formGroup]="form" mat-dialog-content class="row g-3">
+    <div class="row">
+        <div class="col-md-6"><mat-form-field appearance="outline">
+                <mat-label>Assigned To</mat-label>
+                <input matInput formControlName="assignedTo">
+                <mat-error>Required</mat-error>
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">
+            <mat-form-field appearance="outline">
+                <mat-label>Status</mat-label>
+                <mat-select formControlName="status">
+                    <mat-option value="Not Started">Not Started</mat-option>
+                    <mat-option value="In Progress">In Progress</mat-option>
+                    <mat-option value="Completed">Completed</mat-option>
+                </mat-select>
+                <mat-error>Status is required</mat-error>
+            </mat-form-field>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6"><mat-form-field appearance="outline">
+                <mat-label>Due Date</mat-label>
+                <input matInput type="date" formControlName="dueDate">
+            </mat-form-field></div>
+        <div class="col-md-6"><mat-form-field appearance="outline">
+                <mat-label>Priority</mat-label>
+                <mat-select formControlName="priority">
+                    <mat-option value="Low">Low</mat-option>
+                    <mat-option value="Normal">Normal</mat-option>
+                    <mat-option value="High">High</mat-option>
+                </mat-select>
+                <mat-error>Priority is required</mat-error>
+            </mat-form-field>
+        </div>
+    </div>
+    <div class="row">
+        <mat-form-field appearance="outline">
+            <mat-label>Comments</mat-label>
+            <textarea matInput rows="3" formControlName="comments"></textarea>
+            <mat-error>Min 5 characters</mat-error>
+        </mat-form-field>
+    </div>
+</form>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="ref.close()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="save()" [disabled]="this.form.invalid">Save</button>
+</mat-dialog-actions>
